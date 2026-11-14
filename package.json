@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "react-native-dropdown": "^0.0.6",
+    "react-native-element-dropdown": "^2.12.4",
+    "react-native-modal-dropdown": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/react-native-modal-dropdown": "^1.0.5"
+  }
+}

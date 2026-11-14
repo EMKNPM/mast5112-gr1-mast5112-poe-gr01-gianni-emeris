@@ -1,0 +1,631 @@
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View, TextInput, Button, Image, ScrollView, ViewStyle, TouchableOpacity} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useRef, useEffect, useState} from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer } from '@react-navigation/native';
+import ModalDropdown from 'react-native-modal-dropdown';
+
+
+const Stack = createNativeStackNavigator();
+
+
+
+
+function WelcomeScreen({ navigation }: { navigation: any }) {
+  const [Name, setName] = useState('');
+  const [Surname, setSurname] = useState('');
+  const [PhoneNumber, setPhoneNumber] = useState('');
+  const [Error, setError] = useState('');
+
+  
+
+  
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView>
+      <StatusBar style="light" />
+
+      <Text style={styles.welcomeText}>Welcome to the Menu App </Text>
+      <Text style={styles.welcomeSubtitle} >
+        Create your profile
+      </Text>
+
+      <Text style={styles.description}>
+        Enter your details below to continue.
+      </Text>
+
+      
+        {Error ? (
+          <View style={styles.errorBox} >
+            <Text style={styles.errorText}>{Error}</Text>
+
+          </View>
+        ) : null} 
+        
+        
+      <View style={styles.inputWrapper}>
+      <Text style={styles.inputLabel}>
+        First Name: </Text>
+      <TextInput style={styles.modernInput} 
+      placeholder="Enter your first name " 
+      placeholderTextColor="#94A3B8"
+      value={Name}
+      onChangeText={newText => setName(newText)} />
+      </View>
+
+
+      <View style={styles.inputWrapper}>
+      <Text style={styles.inputLabel}>
+        Surname:  </Text>
+      <TextInput style={styles.modernInput} 
+      placeholder="Enter Your Surname"
+      placeholderTextColor="#94A3B8"
+      value={Surname}
+      onChangeText={newText => setSurname(newText)}/>
+      </View>
+
+
+      <View style={styles.inputWrapper}>
+      <Text style={styles.inputLabel}>
+        Phone Number: </Text> 
+      <TextInput style={styles.modernInput} 
+      placeholder="Enter your Phone Number"
+      placeholderTextColor="#94A3B8"
+      value={PhoneNumber}
+      onChangeText={newText => setPhoneNumber(newText)}/>
+      </View> 
+
+      <TouchableOpacity
+       style={styles.primaryButton}
+       activeOpacity={0.8}
+       onPress={() =>{
+        
+        if ((isEmpty(Name)==false) && (isEmpty(Surname)==false ) && (isEmpty(PhoneNumber)==false)){
+        navigation.navigate('Main Screen',{
+          Namesend: Name,
+          Surnamesend: Surname,
+          PhoneNumbersend: PhoneNumber,
+
+
+      });
+        console.log("Name: " + Name + "Suranme: " + Surname + "Phone Number: " + PhoneNumber)
+         
+        
+        
+      setError("")
+      }
+       else{
+        setError("Please add all the fields")
+      }
+      }}
+      >
+        <Text style={styles.primaryButtonText}>
+          Enter
+        </Text>
+      </TouchableOpacity>
+
+      
+      
+
+     </ScrollView>
+    </SafeAreaView>
+
+    
+  );
+};
+
+function isEmpty(value : string){
+    return(
+      (value == null) ||
+
+      (value.hasOwnProperty('length')&& value.length === 0) ||
+
+      (value.constructor === Object && Object.keys(value).length === 0)
+
+    );
+  };
+
+  export default function App() {
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+
+        <Stack.Screen
+        name="Welcome"
+        component={WelcomeScreen}
+        options={{
+          title: 'Welcome'
+        
+        }}
+        />
+
+        <Stack.Screen name="Main Screen">
+          {(props) => (
+            <MainScreen
+              {...props}
+              menuItems={menuItems}
+              setMenuItems={setMenuItems}
+            />
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen name="ListItems">
+          {(props) => (
+            <ListItems
+              {...props}
+              setMenuItems={setMenuItems}
+            />
+          )}
+        </Stack.Screen>
+      </Stack.Navigator>
+    </NavigationContainer>
+
+    );
+   };
+
+type MenuItem = {
+  DishName: string;
+  DishPrice: string;
+  Course: string;
+  DishDescription: string;
+
+ };
+
+function MainScreen({
+  navigation,
+  menuItems,
+  setMenuItems,
+}: {
+  navigation: any;
+  menuItems: MenuItem[];
+  setMenuItems: React.Dispatch<React.SetStateAction<MenuItem[]>>;
+}) {
+  const removeMenuItem = (index: number) => {
+    setMenuItems((currentItems) =>
+      currentItems.filter((_, itemIndex) => itemIndex !== index)
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView>
+        <StatusBar style="light" />
+
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search"
+          placeholderTextColor="#94A3B8"
+        />
+
+        <TextInput
+          style={styles.courseFilter}
+          placeholder="Course"
+          placeholderTextColor="#94A3B8"
+        />
+
+        <TouchableOpacity onPress={() => navigation.navigate('ListItems')}>
+          <Text style={styles.primaryButtonText}>Add New Menu items</Text>
+        </TouchableOpacity>
+
+        {menuItems.length === 0 ? (
+          <Text style={styles.sectionTitle}>No menu items yet.</Text>
+        ) : (
+          menuItems.map((item, index) => (
+            <View key={`${item.DishName}-${index}`} style={styles.menuCard}>
+              <Text style={styles.cardName}>{item.DishName}</Text>
+              <Text style={styles.cardCourse}>{item.Course}</Text>
+              <Text style={styles.cardPrice}>R {item.DishPrice}</Text>
+              <Text style={styles.cardDescription}>{item.DishDescription}</Text>
+
+              <TouchableOpacity
+                onPress={() => removeMenuItem(index)}
+                style={styles.deleteButton}
+              >
+                  
+                <Text style={styles.deleteButtonText}>Remove</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => navigation.navigate('ListItems',
+                  {itemsEdit: item, editIndex: index, 
+
+                  
+                  }
+                )}
+                style={styles.editButton}
+              >
+                <Text style={styles.editButtonText}>Edit</Text>
+              </TouchableOpacity>
+            </View>
+          ))
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+ 
+      
+    
+
+function ListItems({
+
+  navigation,
+  route,
+  setMenuItems,
+
+  }: {
+  navigation: any;
+  route: any;
+  setMenuItems: React.Dispatch<React.SetStateAction<MenuItem[]>>;
+}) {
+
+  const itemsEdit = route?.params?.itemToEdit;
+  const editIndex = route?.params?.editIndex;
+
+  const [DishName, setDishName] = useState(itemsEdit ? itemsEdit.DishName : '');
+  const [DishPrice, setDishPrice] = useState(itemsEdit ? itemsEdit.DishPrice : '');
+  const [Course, setCourse] = useState(itemsEdit ? itemsEdit.Course : '');
+  const [DishDescription, setDishDescription] = useState(itemsEdit ? itemsEdit.DishDescription : '');
+  
+
+  const saveDish = () => {
+    if (!DishName.trim() || !DishPrice.trim() || !Course.trim() || !DishDescription.trim()) {
+      alert('Please add all the fields');
+      return;
+      }
+
+      if (editIndex !== undefined && editIndex !== null) {
+      setMenuItems((currentItems) =>
+        currentItems.map((item, index) =>
+          index === editIndex
+            ? { DishName, DishPrice, Course, DishDescription }
+            : item
+        )
+      );
+    } else {
+      setMenuItems((currentItems) => [
+        ...currentItems,
+        { DishName, DishPrice, Course, DishDescription },
+      ]);
+    }
+
+    navigation.navigate('Main Screen');
+  };
+
+  
+
+  return (
+    <View style={styles.appContainer}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.itemsScroll}>
+          <Text>Dish Name:</Text>
+          <TextInput
+            style={styles.itemsInput}
+            onChangeText={setDishName}
+            value={DishName}
+            placeholder="Enter the dish name"
+          />
+
+          <Text>Price:</Text>
+          <TextInput
+            style={styles.itemsInput}
+            onChangeText={setDishPrice}
+            value={DishPrice}
+            placeholder="Enter the price of the dish"
+          />
+
+          <Text>Course:</Text>
+          <ModalDropdown
+            options={['Starter', 'Main', 'Dessert']}
+            onSelect={(index, value) => setCourse(String(value))}
+          />
+
+          <Text>Description:</Text>
+          <TextInput
+            style={styles.itemsInput}
+            onChangeText={setDishDescription}
+            value={DishDescription}
+            placeholder="Enter the description of the dish"
+          />
+
+          <Button title="Save the dish" onPress={saveDish} />
+        </ScrollView>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  header: {
+    width: '100%',
+    padding: 20,
+    color:'black',      
+    alignItems: 'center',
+    justifyContent: 'center',
+
+
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: 'black',
+    justifyContent: 'flex-start',
+
+  },
+
+  primaryButtonText: {
+    backgroundColor: '#2563EB',
+    minHeight: 52,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
+    elevation: 3, 
+    textAlign:'center',
+    color: 'white',
+    fontSize: 20,
+    fontWeight: '700'
+  },
+
+  primaryButton:{
+    backgroundColor: '#2563EB',
+    minHeight: 52,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
+    elevation: 3, 
+    textAlign:'center',
+    color: 'white',
+    fontSize: 20,
+    fontWeight: '700'
+
+  },
+
+  inputContainer:{
+  flex: 1,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems:'center',
+  marginBottom: 20, 
+  borderBottomWidth: 24, 
+  borderBottomColor:'white',
+},
+
+inputLabel:{
+  fontSize: 10,
+  fontWeight:'700',
+  color:'#334155',
+  marginBottom: 8, 
+},
+
+deleteButton:{
+  backgroundColor: '#FF4444',
+  padding: 5,
+  borderRadius: 5,
+}, 
+
+deleteButtonText:{
+  color: 'white',
+  fontWeight:'bold',
+},
+
+appContainer:{
+  flex: 1,
+  padding: 50,
+  paddingHorizontal: 16,
+
+},
+
+safeArea:{
+  flex:1,
+  backgroundColor: '#F1F5F9',
+
+},
+
+itemsScroll:{
+  paddingBottom: 20,
+
+},
+
+itemsInput:{
+  height: 52,
+  borderWidth: 1,
+  borderRadius: 12,
+  paddingHorizontal: 15,
+  fontSize: 15,
+  color: '#0F172A',
+  backgroundColor: '#F8FAFC',
+  marginBottom: 10,
+
+},
+
+sectionTitle:{
+  fontSize: 20,
+  fontWeight: '800',
+
+  color: '#0F172A'
+},
+
+searchInput:{
+  height: 52,
+  borderWidth: 1,
+  borderRadius: 12,
+  paddingHorizontal: 15,
+  fontSize: 15,
+  color: '#0F172A',
+  backgroundColor: '#F8FAFC',
+  marginBottom: 10,
+
+},
+
+courseFilter:{
+  height: 52,
+  borderWidth: 1,
+  borderRadius: 12,
+  paddingHorizontal: 15,
+  fontSize: 15,
+  color: '#0F172A',
+  backgroundColor: '#F8FAFC',
+  marginBottom: 10,
+
+},
+cardName:{
+  fontSize: 24,
+  fontWeight: 'bold',
+  color: 'black',
+    
+},
+
+cardCourse:{
+  fontSize: 20,
+  fontWeight: '600',
+  color: 'black',
+
+},
+
+cardPrice:{
+  fontSize: 20,
+  fontWeight: '600',
+  color: 'black',
+  
+},
+
+cardDescription:{
+  fontSize: 20,
+  fontWeight: '600',
+  color: 'black',
+
+},
+
+listContainer:{
+  flex: 1,
+  padding: 50,
+  paddingHorizontal: 16,
+
+},
+
+sectionHeader:{
+  width: '100%',
+  padding: 20,
+  color:'black',      
+  alignItems: 'center',
+  justifyContent: 'center',
+
+},
+
+menuCard:{
+  backgroundColor: '#FFFFFF',
+  borderRadius: 12,
+  padding: 18,
+  marginTop: 18,
+  alignItems: 'center',
+  elevation: 4,
+
+  shadowColor: '#000',
+  shadowOffset:{
+    width: 0,
+    height: 3,
+
+  },
+  shadowOpacity: 0.1,
+  shadowRadius: 5,
+
+},
+
+cardHeader:{
+  alignItems: 'center',
+  flexDirection: 'row',
+  marginBottom: 10,
+  justifyContent: 'space-between',
+
+},
+
+welcomeText: {
+  paddingTop: 40,
+  color:'red',
+  fontWeight:'bold',
+  fontSize: 28,
+  textAlign:'center',
+
+},
+
+welcomeSubtitle:{
+  marginTop: 4,
+  fontSize: 18,
+  fontWeight: '600',
+  color: '#2563EB',
+},
+
+
+description:{
+  marginTop: 10,
+  fontSize: 14,
+  lineHeight: 21,
+  textAlign: 'center',
+  color: '#64748B',
+  maxWidth: 310,
+  
+},
+
+red:{
+  color:'red',
+  fontWeight: 'bold',
+  fontSize: 26, 
+  textAlign: 'center'
+},
+
+errorBox:{
+  backgroundColor:'#FEF2F2',
+  borderWidth: 1, 
+  borderColor :'#FECACA',
+  borderRadius: 10, 
+  padding: 12, 
+  marginBottom: 16,
+
+  
+},
+
+errorText:{
+  color:'#DC2626',
+  fontSize: 14, 
+  fontWeight: '600',
+},
+
+inputWrapper:{
+  marginBottom: 18,
+},
+
+modernInput:{
+  height: 40,
+  borderWidth: 1, 
+  borderColor: '#CBD5E1',
+  borderRadius: 12,
+  paddingHorizontal: 15, 
+  fontSize: 15, 
+  color: '#0F172A',
+  backgroundColor: '#F8FAFC',
+},
+
+
+
+
+
+
+});
+
+
+
+
+
+
