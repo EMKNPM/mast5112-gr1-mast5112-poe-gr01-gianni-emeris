@@ -184,15 +184,17 @@ function MainScreen({
   setMenuItems: React.Dispatch<React.SetStateAction<MenuItem[]>>;
 }) {
   const [searchMenuItem, setSearchMenuItem] = useState('');
-  
   const filteredMenuItems = menuItems.filter((item) =>
     item.DishName.toLowerCase().includes(searchMenuItem.toLowerCase())
   );
+
+
   const removeMenuItem = (index: number) => {
     setMenuItems((currentItems) =>
       currentItems.filter((_, itemIndex) => itemIndex !== index)
     );
   };
+
 
 
   return (
@@ -204,6 +206,8 @@ function MainScreen({
           style={styles.searchInput}
           placeholder="Search"
           placeholderTextColor="#94A3B8"
+          value={searchMenuItem}
+          onChangeText={setSearchMenuItem}
         />
 
         <TextInput
@@ -216,10 +220,10 @@ function MainScreen({
           <Text style={styles.primaryButtonText}>Add New Menu items</Text>
         </TouchableOpacity>
 
-        {menuItems.length === 0 ? (
+        {filteredMenuItems.length === 0 ? (
           <Text style={styles.sectionTitle}>No menu items yet.</Text>
         ) : (
-          menuItems.map((item, index) => (
+          filteredMenuItems.map((item, index) => (
             <View key={`${item.DishName}-${index}`} style={styles.menuCard}>
               <Text style={styles.cardName}>{item.DishName}</Text>
               <Text style={styles.cardCourse}>{item.Course}</Text>
