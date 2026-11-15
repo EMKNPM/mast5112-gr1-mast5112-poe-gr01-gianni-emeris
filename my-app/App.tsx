@@ -183,11 +183,17 @@ function MainScreen({
   menuItems: MenuItem[];
   setMenuItems: React.Dispatch<React.SetStateAction<MenuItem[]>>;
 }) {
+  const [searchMenuItem, setSearchMenuItem] = useState('');
+  
+  const filteredMenuItems = menuItems.filter((item) =>
+    item.DishName.toLowerCase().includes(searchMenuItem.toLowerCase())
+  );
   const removeMenuItem = (index: number) => {
     setMenuItems((currentItems) =>
       currentItems.filter((_, itemIndex) => itemIndex !== index)
     );
   };
+
 
   return (
     <SafeAreaView style={styles.container}>
