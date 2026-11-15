@@ -617,6 +617,18 @@ modernInput:{
   backgroundColor: '#F8FAFC',
 },
 
+editButton: {
+  backgroundColor: '#10B981',
+  padding: 5,
+  borderRadius: 5,
+  marginTop: 8,
+},
+
+editButtonText: {
+  color: 'white',
+  fontWeight: 'bold',
+},
+
 
 
 
