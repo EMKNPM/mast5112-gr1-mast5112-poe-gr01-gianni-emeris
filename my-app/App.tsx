@@ -184,8 +184,11 @@ function MainScreen({
   setMenuItems: React.Dispatch<React.SetStateAction<MenuItem[]>>;
 }) {
   const [searchMenuItem, setSearchMenuItem] = useState('');
+  const [searchCourse, setSearchCourse] = useState('');
   const filteredMenuItems = menuItems.filter((item) =>
-    item.DishName.toLowerCase().includes(searchMenuItem.toLowerCase())
+    item.DishName.toLowerCase().includes(searchMenuItem.toLowerCase()) &&
+    item.Course.toLowerCase().includes(searchCourse.toLowerCase())
+
   );
 
 
@@ -214,6 +217,8 @@ function MainScreen({
           style={styles.courseFilter}
           placeholder="Course"
           placeholderTextColor="#94A3B8"
+          value={searchCourse}
+          onChangeText={setSearchCourse}
         />
 
         <TouchableOpacity onPress={() => navigation.navigate('ListItems')}>
