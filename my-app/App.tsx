@@ -198,11 +198,22 @@ function MainScreen({
     );
   };
 
+  
+ 
 
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
+        <View style={styles.headerRow}>
+           <View>
+          <Text style={styles.headerTitle}> Menu Items</Text>
+          <Text style={styles.headerSubtitle}>Dishes you have added</Text>
+        </View>
+        <View style={styles.badgeContainer}>
+    <Text style={styles.badgeText}>{menuItems.length}</Text>
+  </View>
+</View>
         <StatusBar style="light" />
 
         <TextInput
@@ -644,6 +655,37 @@ editButtonText: {
   fontWeight: 'bold',
 },
 
+headerRow: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  width: '100%',
+  marginBottom: 20,
+  paddingHorizontal: 15,
+},
+headerTitle: {
+  fontSize: 24,
+  fontWeight: 'bold',
+  color: '#0F172A',
+},
+headerSubtitle: {
+  fontSize: 14,
+  color: '#64748B',
+  marginTop: 2,
+},
+badgeContainer: {
+  width: 44,
+  height: 44,
+  borderRadius: 22,
+  backgroundColor: '#E0F2FE', 
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+badgeText: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  color: '#2563EB', 
+},
 
 
 
