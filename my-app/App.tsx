@@ -198,10 +198,13 @@ function MainScreen({
     );
   };
 
-  
+  const totalMenuPrice = menuItems.reduce((total, item) => total + parseFloat(item.DishPrice), 0);
+  const averageMenuPrice = menuItems.length > 0 ? (totalMenuPrice / menuItems.length) : 0;
+
  
 
-
+  
+ 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
@@ -215,6 +218,16 @@ function MainScreen({
   </View>
 </View>
         <StatusBar style="light" />
+
+        <View style={styles.sumCard}>
+          <Text style={styles.cardName}>Total Price: R {totalMenuPrice.toFixed(2)}</Text>
+          <Text style={styles.cardCourse}>Average Price: R {averageMenuPrice.toFixed(2)}</Text>
+        </View>
+
+      
+        <Text style={styles.cardCourse}>Starters: {menuItems.filter(item => item.Course.toLowerCase() === 'starter').length}</Text>
+        <Text style={styles.cardCourse}>Mains: {menuItems.filter(item => item.Course.toLowerCase() === 'main').length}</Text>
+        <Text style={styles.cardCourse}>Desserts: {menuItems.filter(item => item.Course.toLowerCase() === 'dessert').length}</Text>
 
         <TextInput
           style={styles.searchInput}
@@ -686,6 +699,18 @@ badgeText: {
   fontWeight: 'bold',
   color: '#2563EB', 
 },
+
+sumCard: {
+    width: 500,
+    height: 100,
+    borderRadius: 20,
+    backgroundColor: '#E0F2FE', 
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+},    
+
 
 
 
