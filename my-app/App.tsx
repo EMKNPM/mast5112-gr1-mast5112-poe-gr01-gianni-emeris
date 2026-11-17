@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'black',
     justifyContent: 'flex-start',
-    backgroundColor: '#E0F2FE',
+    backgroundColor: '#639CC5',
   
 
   },
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
 
   },
 
-  inputContainer:{
+inputContainer:{
   flex: 1,
   flexDirection: 'row',
   justifyContent: 'space-between',
@@ -681,7 +681,7 @@ modernInput:{
   paddingHorizontal: 15, 
   fontSize: 15, 
   color: '#0F172A',
-  backgroundColor: '#638CC5',
+  backgroundColor: '#639CC5',
 },
 
 editButton: {
@@ -718,7 +718,7 @@ badgeContainer: {
   width: 44,
   height: 44,
   borderRadius: 22,
-  backgroundColor: '#638CC5', 
+  backgroundColor: '#639CC5', 
   justifyContent: 'center',
   alignItems: 'center',
 },
@@ -732,18 +732,20 @@ sumCard: {
     width: '100%',
     height: 100,
     borderRadius: 20,
-    backgroundColor: '#E0F2FE', 
+    backgroundColor: '#639CC5', 
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderWidth: 2,
+    borderColor: 'black',
+    marginBottom: 15,
+
 },   
 
 imageCircle:{
   width: 200, 
   height: 200,
   borderRadius: 100, 
-  backgroundColor:'#638CC5',
+  backgroundColor:'#639CC5',
   justifyContent: 'center',
   alignSelf: 'center',
   elevation: 6,
