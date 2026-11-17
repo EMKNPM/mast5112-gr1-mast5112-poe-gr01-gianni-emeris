@@ -103,3 +103,23 @@ A 5–8 minute walkthrough demonstrating adding, editing, deleting, searching, f
 ## 📄 License
 
 This project was developed for academic assessment purposes (2026).
+
+## References
+
+Stack Overview 2026. Recursive search and filtering in a menu. [Online] Available at: [https://stackoverflow.com/questions/56233947/recursive-search-and-filtering-in-a-menu] [Accessed 17 November 2026]
+
+React Navigation Contributors 2026. Passing parameters to routes. [Online] Available at: [https://reactnavigation.org/docs/params/] [Accessed 17 November 2026] 
+
+MDN Wed Docs 2026. Array. prototype. filter(). [Online] Available at : [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter] [Accessed 17 November 2026] 
+
+Mozilla Contributors 2026. ParseFloat. Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat] [Accessed 17 November 2026] 
+
+Mozilla Contributors 2026. Number. prototype. toFixed(). [Online] Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed] 
+
+Mozilla Contributors 2026. String. prototype. toLowerCase(). [Online] Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase] [Accessed 17 November 2026]
+
+Vecteezy 2026. A cooking chef isolated on transparent background. [Online] Available at: [https://www.vecteezy.com/png/45762380-a-cooking-chef-isolated-on-transparent-background] [Accessed 17 November 2026].
+
+
+
+
