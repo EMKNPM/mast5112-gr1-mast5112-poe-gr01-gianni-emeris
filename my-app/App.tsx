@@ -24,12 +24,19 @@ function WelcomeScreen({ navigation }: { navigation: any }) {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-      <StatusBar style="light" />
+      <StatusBar style="light"  />
 
       <Text style={styles.welcomeText}>Welcome to the Menu App </Text>
       <Text style={styles.welcomeSubtitle} >
-        Create your profile
+        Sign In:
       </Text>
+
+      <View style={styles.imageCircle}>
+        <Image
+          source={require('./images/chef.png')}
+          style={styles.chefImage}
+        />  
+      </View>
 
       <Text style={styles.description}>
         Enter your details below to continue.
@@ -137,7 +144,10 @@ function isEmpty(value : string){
         name="Welcome"
         component={WelcomeScreen}
         options={{
-          title: 'Welcome'
+          title: 'Welcome',
+          headerStyle: {
+            backgroundColor: '#639CC5',
+          },
         
         }}
         />
@@ -381,14 +391,16 @@ function ListItems({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    width: '100%',
+    backgroundColor: '#03203D',
     alignItems: 'center',
-    justifyContent: 'flex-start',
+    justifyContent: 'center',
   },
   header: {
     width: '100%',
     padding: 20,
-    color:'black',      
+    color:'black',   
+    textAlign: 'center',   
     alignItems: 'center',
     justifyContent: 'center',
 
@@ -399,6 +411,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'black',
     justifyContent: 'flex-start',
+    backgroundColor: '#E0F2FE',
+  
 
   },
 
@@ -428,6 +442,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 20,
     fontWeight: '700'
+  
 
   },
 
@@ -442,9 +457,9 @@ const styles = StyleSheet.create({
 },
 
 inputLabel:{
-  fontSize: 10,
+  fontSize: 15,
   fontWeight:'700',
-  color:'#334155',
+  color:'white',
   marginBottom: 8, 
 },
 
@@ -605,16 +620,16 @@ welcomeSubtitle:{
   marginTop: 4,
   fontSize: 18,
   fontWeight: '600',
-  color: '#2563EB',
+  color: '#639CC5',
 },
 
 
 description:{
   marginTop: 10,
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: 21,
   textAlign: 'center',
-  color: '#64748B',
+  color: '#639CC5',
   maxWidth: 310,
   
 },
@@ -711,7 +726,33 @@ sumCard: {
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#CBD5E1',
-},    
+},   
+
+imageCircle:{
+  width: 200, 
+  height: 200,
+  borderRadius: 100, 
+  backgroundColor:'#FFFFFF',
+  justifyContent: 'center',
+  elevation: 6,
+  shadowColor: '#000',
+  alignItems: 'center',
+  overflow: 'hidden',
+  shadowOffset: {
+    width: 0,
+    height: 3,
+
+  },
+  shadowOpacity: 0.15,
+  shadowRadius: 5,
+},
+
+chefImage:{
+  width: 200,
+  height: 160,
+  resizeMode: 'cover',
+
+},
 
 
 
