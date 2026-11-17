@@ -152,12 +152,22 @@ function isEmpty(value : string){
         }}
         />
 
-        <Stack.Screen name="Main Screen">
+        <Stack.Screen
+         name="Main Screen"
+         options={{
+          title: 'Back to Sign In',
+          headerStyle: {
+            backgroundColor: '#639CC5',
+          },
+        }}
+        >
           {(props) => (
             <MainScreen
               {...props}
               menuItems={menuItems}
               setMenuItems={setMenuItems}
+
+              
             />
           )}
         </Stack.Screen>
@@ -643,7 +653,7 @@ red:{
 },
 
 errorBox:{
-  backgroundColor:'#FEF2F2',
+  backgroundColor:'#FEE2E2',
   borderWidth: 1, 
   borderColor :'#FECACA',
   borderRadius: 10, 
