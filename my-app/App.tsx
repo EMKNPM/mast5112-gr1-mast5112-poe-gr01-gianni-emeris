@@ -56,7 +56,7 @@ function WelcomeScreen({ navigation }: { navigation: any }) {
         First Name: </Text>
       <TextInput style={styles.modernInput} 
       placeholder="Enter your first name " 
-      placeholderTextColor="#94A3B8"
+      placeholderTextColor="black"
       value={Name}
       onChangeText={newText => setName(newText)} />
       </View>
@@ -67,7 +67,7 @@ function WelcomeScreen({ navigation }: { navigation: any }) {
         Surname:  </Text>
       <TextInput style={styles.modernInput} 
       placeholder="Enter Your Surname"
-      placeholderTextColor="#94A3B8"
+      placeholderTextColor="black"
       value={Surname}
       onChangeText={newText => setSurname(newText)}/>
       </View>
@@ -78,7 +78,7 @@ function WelcomeScreen({ navigation }: { navigation: any }) {
         Phone Number: </Text> 
       <TextInput style={styles.modernInput} 
       placeholder="Enter your Phone Number"
-      placeholderTextColor="#94A3B8"
+      placeholderTextColor="black"
       value={PhoneNumber}
       onChangeText={newText => setPhoneNumber(newText)}/>
       </View> 
@@ -417,7 +417,6 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    backgroundColor: '#2563EB',
     minHeight: 52,
     borderRadius: 12,
     justifyContent: 'center',
@@ -431,9 +430,11 @@ const styles = StyleSheet.create({
   },
 
   primaryButton:{
-    backgroundColor: '#2563EB',
+    backgroundColor: '#EB2F33',
     minHeight: 52,
     borderRadius: 12,
+    width:'50%',
+    alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
@@ -664,13 +665,13 @@ inputWrapper:{
 
 modernInput:{
   height: 40,
-  borderWidth: 1, 
-  borderColor: '#CBD5E1',
+  borderWidth: 2, 
+  borderColor: 'black',
   borderRadius: 12,
   paddingHorizontal: 15, 
   fontSize: 15, 
   color: '#0F172A',
-  backgroundColor: '#F8FAFC',
+  backgroundColor: '#638CC5',
 },
 
 editButton: {
@@ -732,8 +733,9 @@ imageCircle:{
   width: 200, 
   height: 200,
   borderRadius: 100, 
-  backgroundColor:'#FFFFFF',
+  backgroundColor:'#638CC5',
   justifyContent: 'center',
+  alignSelf: 'center',
   elevation: 6,
   shadowColor: '#000',
   alignItems: 'center',
