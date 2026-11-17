@@ -498,6 +498,7 @@ sectionTitle:{
 
 searchInput:{
   height: 52,
+  width: '100%',
   borderWidth: 1,
   borderRadius: 12,
   paddingHorizontal: 15,
@@ -510,6 +511,7 @@ searchInput:{
 
 courseFilter:{
   height: 52,
+  width: '100%',
   borderWidth: 1,
   borderRadius: 12,
   paddingHorizontal: 15,
@@ -701,7 +703,7 @@ badgeText: {
 },
 
 sumCard: {
-    width: 500,
+    width: '100%',
     height: 100,
     borderRadius: 20,
     backgroundColor: '#E0F2FE', 
