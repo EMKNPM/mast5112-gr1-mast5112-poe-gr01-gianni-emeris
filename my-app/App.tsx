@@ -172,7 +172,15 @@ function isEmpty(value : string){
           )}
         </Stack.Screen>
 
-        <Stack.Screen name="ListItems">
+        <Stack.Screen 
+        name="ListItems"
+        options={{
+          title: 'Back to Menu Items',
+          headerStyle: {
+            backgroundColor: '#639CC5',
+          },
+        }}
+        >
           {(props) => (
             <ListItems
               {...props}
@@ -508,6 +516,7 @@ deleteButtonText:{
 },
 
 appContainer:{
+  backgroundColor: '#03203D',
   flex: 1,
   padding: 50,
   paddingHorizontal: 16,
@@ -516,7 +525,7 @@ appContainer:{
 
 safeArea:{
   flex:1,
-  backgroundColor: '#F1F5F9',
+  backgroundColor: '#03203D',
 
 },
 
