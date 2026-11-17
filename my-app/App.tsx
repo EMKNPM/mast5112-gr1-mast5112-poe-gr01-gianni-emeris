@@ -245,14 +245,14 @@ function MainScreen({
         </View>
 
       
-        <Text style={styles.cardCourse}>Starters: {menuItems.filter(item => item.Course.toLowerCase() === 'starter').length}</Text>
-        <Text style={styles.cardCourse}>Mains: {menuItems.filter(item => item.Course.toLowerCase() === 'main').length}</Text>
-        <Text style={styles.cardCourse}>Desserts: {menuItems.filter(item => item.Course.toLowerCase() === 'dessert').length}</Text>
+        <Text style={styles.courseTotal}>Starters: {menuItems.filter(item => item.Course.toLowerCase() === 'starter').length}</Text>
+        <Text style={styles.courseTotal}>Mains: {menuItems.filter(item => item.Course.toLowerCase() === 'main').length}</Text>
+        <Text style={styles.courseTotal}>Desserts: {menuItems.filter(item => item.Course.toLowerCase() === 'dessert').length}</Text>
 
         <TextInput
           style={styles.searchInput}
           placeholder="Search"
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor="black"
           value={searchMenuItem}
           onChangeText={setSearchMenuItem}
         />
@@ -260,17 +260,17 @@ function MainScreen({
         <TextInput
           style={styles.courseFilter}
           placeholder="Course"
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor="black"
           value={searchCourse}
           onChangeText={setSearchCourse}
         />
 
         <TouchableOpacity onPress={() => navigation.navigate('ListItems')}>
-          <Text style={styles.primaryButtonText}>Add New Menu items</Text>
+          <Text style={styles.menuButton}>Add New Menu items</Text>
         </TouchableOpacity>
 
         {filteredMenuItems.length === 0 ? (
-          <Text style={styles.sectionTitle}>No menu items yet.</Text>
+          <Text style={styles.sectionTitle}> No menu items yet.</Text>
         ) : (
           filteredMenuItems.map((item, index) => (
             <View key={`${item.DishName}-${index}`} style={styles.menuCard}>
@@ -427,8 +427,11 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
+    backgroundColor: '#EB2F33',
     minHeight: 52,
     borderRadius: 12,
+    width:'80%',
+    alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
@@ -437,6 +440,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 20,
     fontWeight: '700'
+    
   },
 
   primaryButton:{
@@ -456,6 +460,24 @@ const styles = StyleSheet.create({
   
 
   },
+
+  menuButton:{
+    backgroundColor: '#EB2F33',
+    minHeight: 52,
+    borderRadius: 12,
+    width:'80%',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
+    elevation: 3, 
+    textAlign:'center',
+    color: 'white',
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: 20,
+  },
+
 
 inputContainer:{
   flex: 1,
@@ -505,12 +527,12 @@ itemsScroll:{
 
 itemsInput:{
   height: 52,
-  borderWidth: 1,
+  borderWidth: 2,
   borderRadius: 12,
   paddingHorizontal: 15,
   fontSize: 15,
-  color: '#0F172A',
-  backgroundColor: '#F8FAFC',
+  color: 'black',
+  backgroundColor: '#639CC5',
   marginBottom: 10,
 
 },
@@ -525,25 +547,26 @@ sectionTitle:{
 searchInput:{
   height: 52,
   width: '100%',
-  borderWidth: 1,
+  borderWidth: 2,
   borderRadius: 12,
   paddingHorizontal: 15,
   fontSize: 15,
-  color: '#0F172A',
-  backgroundColor: '#F8FAFC',
+  color: 'black',
+  backgroundColor: '#639CC5',
   marginBottom: 10,
+  marginTop: 10,
 
 },
 
 courseFilter:{
   height: 52,
   width: '100%',
-  borderWidth: 1,
+  borderWidth: 2,
   borderRadius: 12,
   paddingHorizontal: 15,
   fontSize: 15,
-  color: '#0F172A',
-  backgroundColor: '#F8FAFC',
+  color: 'black',
+  backgroundColor: '#639CC5',
   marginBottom: 10,
 
 },
@@ -558,6 +581,14 @@ cardCourse:{
   fontSize: 20,
   fontWeight: '600',
   color: 'black',
+
+},
+
+courseTotal:{
+  fontSize: 20,
+  fontWeight: '600',
+  color: 'white',
+  marginBottom: 5,
 
 },
 
