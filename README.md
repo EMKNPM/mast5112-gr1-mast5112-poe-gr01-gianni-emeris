@@ -96,7 +96,7 @@ my-app/
 
 A 5–8 minute walkthrough demonstrating adding, editing, deleting, searching, filtering, and viewing live menu statistics can be viewed here:
 
-* **YouTube Link (Unlisted):** `[Insert Your Unlisted YouTube Link Here]`
+* **YouTube Link (Unlisted):** `[https://youtu.be/TrTXVCKPu5U]`
 
 ---
 
