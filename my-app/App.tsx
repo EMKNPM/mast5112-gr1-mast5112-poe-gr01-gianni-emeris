@@ -236,28 +236,8 @@ function MainScreen({
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-        <View style={styles.headerRow}>
-           <View>
-          <Text style={styles.headerTitle}>Menu Items</Text>
-          <Text style={styles.headerSubtitle}>Dishes you have added</Text>
-        </View>
-        <View style={styles.badgeContainer}>
-    <Text style={styles.badgeText}>{menuItems.length}</Text>
-  </View>
-</View>
-        <StatusBar style="light" />
 
-        <View style={styles.sumCard}>
-          <Text style={styles.cardName}>Total Price: R {totalMenuPrice.toFixed(2)}</Text>
-          <Text style={styles.cardCourse}>Average Price: R {averageMenuPrice.toFixed(2)}</Text>
-        </View>
-
-      
-        <Text style={styles.courseTotal}>Starters: {menuItems.filter(item => item.Course.toLowerCase() === 'starter').length}</Text>
-        <Text style={styles.courseTotal}>Mains: {menuItems.filter(item => item.Course.toLowerCase() === 'main').length}</Text>
-        <Text style={styles.courseTotal}>Desserts: {menuItems.filter(item => item.Course.toLowerCase() === 'dessert').length}</Text>
-
-        <TextInput
+         <TextInput
           style={styles.searchInput}
           placeholder="Search"
           placeholderTextColor="black"
@@ -272,6 +252,31 @@ function MainScreen({
           value={searchCourse}
           onChangeText={setSearchCourse}
         />
+
+        <View style={styles.headerRow}>
+           <View>
+          <Text style={styles.headerTitle}>Menu Items</Text>
+          <Text style={styles.headerSubtitle}>Dishes you have added</Text>
+        </View>
+        <View style={styles.badgeContainer}>
+    <Text style={styles.badgeText}>{menuItems.length}</Text>
+  </View>
+</View>
+
+
+        <StatusBar style="light" />
+
+        <View style={styles.sumCard}>
+          <Text style={styles.cardName}>Total Price: R {totalMenuPrice.toFixed(2)}</Text>
+          <Text style={styles.cardCourse}>Average Price: R {averageMenuPrice.toFixed(2)}</Text>
+        </View>
+
+      
+        <Text style={styles.courseTotal}>Starters: {menuItems.filter(item => item.Course.toLowerCase() === 'starter').length}</Text>
+        <Text style={styles.courseTotal}>Mains: {menuItems.filter(item => item.Course.toLowerCase() === 'main').length}</Text>
+        <Text style={styles.courseTotal}>Desserts: {menuItems.filter(item => item.Course.toLowerCase() === 'dessert').length}</Text>
+
+       
 
         <TouchableOpacity onPress={() => navigation.navigate('ListItems')}>
           <Text style={styles.menuButton}>Add New Menu items</Text>
@@ -368,7 +373,8 @@ function ListItems({
     <View style={styles.appContainer}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.itemsScroll}>
-          <Text>Dish Name:</Text>
+          <Text style={styles.inputLabel}>
+            Dish Name:</Text>
           <TextInput
             style={styles.itemsInput}
             onChangeText={setDishName}
@@ -376,7 +382,8 @@ function ListItems({
             placeholder="Enter the dish name"
           />
 
-          <Text>Price:</Text>
+          <Text style={styles.inputLabel}>
+            Price:</Text>
           <TextInput
             style={styles.itemsInput}
             onChangeText={setDishPrice}
@@ -384,13 +391,20 @@ function ListItems({
             placeholder="Enter the price of the dish"
           />
 
-          <Text>Course:</Text>
+          <Text style={styles.inputLabel}>
+            Course:</Text>
           <ModalDropdown
+            style={styles.dropdownButton}
+            textStyle={styles.dropdownButtonText}
+            dropdownStyle={styles.dropdownList}
+            dropdownTextStyle={styles.dropdownListText}
+            defaultValue={Course || 'Select Course'}
             options={['Starter', 'Main', 'Dessert']}
             onSelect={(index, value) => setCourse(String(value))}
           />
 
-          <Text>Description:</Text>
+          <Text style={styles.inputLabel}>
+            Description:</Text>
           <TextInput
             style={styles.itemsInput}
             onChangeText={setDishDescription}
@@ -398,7 +412,16 @@ function ListItems({
             placeholder="Enter the description of the dish"
           />
 
-          <Button title="Save the dish" onPress={saveDish} />
+ 
+          <TouchableOpacity 
+          style={styles.primaryButton}
+          activeOpacity={0.8}
+          onPress={saveDish} 
+          
+          >
+            <Text style={styles.primaryButtonText}>Save Dish</Text>
+          </TouchableOpacity>
+
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -549,8 +572,7 @@ itemsInput:{
 sectionTitle:{
   fontSize: 20,
   fontWeight: '800',
-
-  color: '#0F172A'
+  color: 'black',
 },
 
 searchInput:{
@@ -632,8 +654,10 @@ sectionHeader:{
 },
 
 menuCard:{
-  backgroundColor: '#FFFFFF',
+  backgroundColor: '#639CC5',
   borderRadius: 12,
+  borderWidth: 2,
+  borderColor: 'black',
   padding: 18,
   marginTop: 18,
   alignItems: 'center',
@@ -720,20 +744,22 @@ modernInput:{
   borderRadius: 12,
   paddingHorizontal: 15, 
   fontSize: 15, 
-  color: '#0F172A',
+  color: 'black',
   backgroundColor: '#639CC5',
 },
 
 editButton: {
-  backgroundColor: '#10B981',
+  backgroundColor: '#03203D',
   padding: 5,
   borderRadius: 5,
   marginTop: 8,
+  width: '30%',
 },
 
 editButtonText: {
   color: 'white',
   fontWeight: 'bold',
+  textAlign: 'center',
 },
 
 headerRow: {
@@ -806,6 +832,36 @@ chefImage:{
   height: 160,
   resizeMode: 'cover',
 
+},
+
+dropdownButton: {
+  height: 52,
+  borderWidth: 2,
+  borderRadius: 12,
+  paddingHorizontal: 15,
+  fontSize: 15,
+  color: 'black',
+  backgroundColor: '#639CC5',
+  marginBottom: 10,
+},
+
+dropdownButtonText:{
+  fontSize: 15,
+  color: 'black',
+},
+
+dropdownList:{
+  width: '80%',
+  backgroundColor: '#639CC5',
+  borderWidth: 2,
+  borderRadius: 12,
+},
+
+dropdownListText:{
+  fontSize: 15,
+  color: 'black',
+  padding: 10,
+  backgroundColor: '#639CC5',
 },
 
 
